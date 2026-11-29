@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Universal Test Station
+- All backend calls go through src/lib/api.ts (USE_MOCK flag switches mock vs real endpoints) so a backend can be attached in one place.
+- Run and result routes use ssr:false because mock test runs live in browser memory.
+- UI copy is Traditional Chinese (zh-Hant); kiosk layout targets 1920x1080 with no page scrolling and 56px+ touch targets.

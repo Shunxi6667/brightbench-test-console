@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as ResultTestIdRouteImport } from './routes/result.$testId'
+import { Route as RunTestIdRouteImport } from './routes/run.$testId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultTestIdRoute = ResultTestIdRouteImport.update({
+  id: '/result/$testId',
+  path: '/result/$testId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RunTestIdRoute = RunTestIdRouteImport.update({
+  id: '/run/$testId',
+  path: '/run/$testId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/history': typeof HistoryRoute
+  '/result/$testId': typeof ResultTestIdRoute
+  '/run/$testId': typeof RunTestIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/history': typeof HistoryRoute
+  '/result/$testId': typeof ResultTestIdRoute
+  '/run/$testId': typeof RunTestIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/history': typeof HistoryRoute
+  '/result/$testId': typeof ResultTestIdRoute
+  '/run/$testId': typeof RunTestIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/history' | '/result/$testId' | '/run/$testId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/history' | '/result/$testId' | '/run/$testId'
+  id: '__root__' | '/' | '/history' | '/result/$testId' | '/run/$testId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HistoryRoute: typeof HistoryRoute
+  ResultTestIdRoute: typeof ResultTestIdRoute
+  RunTestIdRoute: typeof RunTestIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/result/$testId': {
+      id: '/result/$testId'
+      path: '/result/$testId'
+      fullPath: '/result/$testId'
+      preLoaderRoute: typeof ResultTestIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/run/$testId': {
+      id: '/run/$testId'
+      path: '/run/$testId'
+      fullPath: '/run/$testId'
+      preLoaderRoute: typeof RunTestIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HistoryRoute: HistoryRoute,
+  ResultTestIdRoute: ResultTestIdRoute,
+  RunTestIdRoute: RunTestIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
