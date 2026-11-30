@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, ChevronRightIcon } from "lucide-react";
@@ -35,14 +36,14 @@ function Seg({ value, options, onChange, label }: { value: string; options: { v:
       <span className="text-sm text-muted-foreground">{label}</span>
       <div className="flex gap-1 rounded-2xl bg-secondary p-1" role="group" aria-label={label}>
         {options.map((o) => (
-          <button
+          <Button variant="station" size="station"
             key={o.v}
             aria-pressed={value === o.v}
             onClick={() => onChange(o.v)}
             className={cn("h-14 min-w-20 rounded-xl px-5 text-base font-medium transition-all", value === o.v ? "bg-card text-foreground shadow-card" : "text-muted-foreground hover:text-foreground")}
           >
             {o.l}
-          </button>
+          </Button>
         ))}
       </div>
     </div>
@@ -63,13 +64,13 @@ function HistoryPage() {
     navigate({ to: ".", search: (prev) => ({ ...prev, page: 1, ...patch }) });
 
   return (
-    <div className="flex h-full flex-col gap-6 pt-4">
-      <div className="flex items-end justify-between gap-6">
+    <div className="history-layout flex h-full flex-col gap-6 pt-4">
+      <div className="history-heading flex items-end justify-between gap-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">歷史紀錄</h1>
-          <p className="mt-1 text-base text-muted-foreground">共 {rows.length} 筆，點選任一列檢視詳細結果。</p>
+          <p className="mt-1 text-base text-muted-foreground">共 {rows.length} 筆測試紀錄</p>
         </div>
-        <div className="flex gap-8">
+        <div className="history-filters flex gap-8">
           <Seg label="裝置" value={device} onChange={(v) => set({ device: v })}
             options={[{ v: "all", l: "全部" }, ...(devices.data ?? []).map((d) => ({ v: d.id, l: d.name.replace("Device ", "") }))]} />
           <Seg label="結果" value={result} onChange={(v) => set({ result: v })}
@@ -77,7 +78,7 @@ function HistoryPage() {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-hidden rounded-3xl bg-card shadow-card">
+      <div className="history-table min-h-0 flex-1 overflow-auto rounded-3xl bg-card shadow-card">
         <table className="w-full text-left text-lg">
           <thead className="text-sm text-muted-foreground">
             <tr className="border-b border-border">
@@ -115,8 +116,8 @@ function HistoryPage() {
 
       <div className="flex items-center justify-end gap-4">
         <span className="text-base tabular-nums text-muted-foreground">第 {p} / {pages} 頁</span>
-        <button aria-label="上一頁" disabled={p <= 1} onClick={() => set({ device, result, page: p - 1 })} className="grid size-14 place-items-center rounded-2xl bg-card shadow-card disabled:opacity-40"><ChevronLeft className="size-6" /></button>
-        <button aria-label="下一頁" disabled={p >= pages} onClick={() => set({ device, result, page: p + 1 })} className="grid size-14 place-items-center rounded-2xl bg-card shadow-card disabled:opacity-40"><ChevronRight className="size-6" /></button>
+        <Button variant="station" size="station" aria-label="上一頁" disabled={p <= 1} onClick={() => set({ device, result, page: p - 1 })} className="grid size-14 place-items-center rounded-2xl bg-card shadow-card disabled:opacity-40"><ChevronLeft className="size-6" /></Button>
+        <Button variant="station" size="station" aria-label="下一頁" disabled={p >= pages} onClick={() => set({ device, result, page: p + 1 })} className="grid size-14 place-items-center rounded-2xl bg-card shadow-card disabled:opacity-40"><ChevronRight className="size-6" /></Button>
       </div>
     </div>
   );

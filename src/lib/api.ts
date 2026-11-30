@@ -209,7 +209,8 @@ const HISTORY_SEED: HistoryEntry[] = (() => {
   const out: HistoryEntry[] = [];
   const base = Date.parse("2026-11-29T14:30:00+08:00");
   for (let i = 0; i < 28; i++) {
-    const d = DEVICES[i % 3]!;
+    const d = DEVICES[i % 3];
+    if (!d) continue;
     const r = rng(i + 7);
     out.push({
       id: `T-2611-${String(1000 - i).padStart(4, "0")}`,
@@ -217,7 +218,7 @@ const HISTORY_SEED: HistoryEntry[] = (() => {
       deviceName: d.name,
       startedAt: new Date(base - i * 2.7 * 3600_000 - Math.floor(r() * 40) * 60_000).toISOString(),
       verdict: r() < 0.22 ? "FAIL" : "PASS",
-      operator: ops[i % ops.length]!,
+      operator: ops[i % ops.length] ?? OPERATOR,
     });
   }
   return out;
@@ -233,7 +234,7 @@ const mock = {
     if (!d) return Promise.reject(new Error("找不到裝置"));
     if (!d.online) return Promise.reject(new Error("裝置離線，無法開始測試"));
     const n = Math.floor(Date.now() / 1000) % 10000;
-    const id = `T-${new Date().toISOString().slice(2, 7).replace("-", "")}-${String(n).padStart(4, "0")}`;
+    const id = `T-${new Date().toISOString().slice(2, 7).replace("-", "")}-${String(n).padStart(4, "0")}-${crypto.randomUUID().slice(0, 4)}`;
     runs.set(id, { id, deviceId, startedAt: Date.now(), stoppedAt: null, verdict: Math.random() < 0.7 ? "PASS" : "FAIL" });
     return delay({ testId: id }, 300);
   },
@@ -254,7 +255,8 @@ const mock = {
   getTestResult(id: string): Promise<TestResult> {
     const run = runs.get(id);
     if (run) {
-      const d = DEVICES.find((x) => x.id === run.deviceId)!;
+      const d = DEVICES.find((x) => x.id === run.deviceId);
+      if (!d) return Promise.reject(new Error("找不到裝置"));
       return delay({
         id, deviceId: d.id, deviceName: d.name, verdict: run.verdict, operator: OPERATOR,
         startedAt: new Date(run.startedAt).toISOString(),
@@ -265,7 +267,8 @@ const mock = {
     }
     const h = HISTORY_SEED.find((x) => x.id === id);
     if (!h) return Promise.reject(new Error("找不到測試結果"));
-    const d = DEVICES.find((x) => x.id === h.deviceId)!;
+    const d = DEVICES.find((x) => x.id === h.deviceId);
+    if (!d) return Promise.reject(new Error("找不到裝置"));
     return delay({
       ...h, durationMs: TEST_DURATION_MS,
       finishedAt: new Date(Date.parse(h.startedAt) + TEST_DURATION_MS).toISOString(),
@@ -282,7 +285,8 @@ const mock = {
 
 function recordHistory(run: Run) {
   if (sessionHistory.some((h) => h.id === run.id)) return;
-  const d = DEVICES.find((x) => x.id === run.deviceId)!;
+  const d = DEVICES.find((x) => x.id === run.deviceId);
+  if (!d) return;
   d.lastResult = run.verdict;
   d.lastTestedAt = new Date(run.startedAt + TEST_DURATION_MS).toISOString();
   sessionHistory.unshift({ id: run.id, deviceId: d.id, deviceName: d.name, startedAt: new Date(run.startedAt).toISOString(), verdict: run.verdict, operator: OPERATOR });

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Database, History, LayoutGrid, Moon, Sun, UserRound } from "lucide-react";
@@ -14,7 +15,7 @@ function Clock() {
     return () => clearInterval(t);
   }, []);
   return (
-    <div className="text-right leading-tight tabular-nums">
+    <div className="station-clock text-right leading-tight tabular-nums">
       <div className="text-xl font-semibold">
         {now ? now.toLocaleTimeString("zh-TW", { hour12: false }) : "--:--:--"}
       </div>
@@ -39,13 +40,13 @@ function ThemeToggle() {
     localStorage.setItem("uts-theme", d ? "dark" : "light");
   };
   return (
-    <button
+    <Button variant="station" size="station"
       onClick={toggle}
       aria-label={dark ? "切換為淺色模式" : "切換為深色模式"}
       className="grid size-14 place-items-center rounded-2xl bg-secondary text-foreground transition-colors hover:bg-accent active:scale-95"
     >
       {dark ? <Sun className="size-6" /> : <Moon className="size-6" />}
-    </button>
+    </Button>
   );
 }
 
@@ -56,7 +57,7 @@ export function TopBar() {
   const { data } = useQuery({ queryKey: ["system"], queryFn: getSystemStatus, refetchInterval: 10000 });
   const db = data?.database;
   return (
-    <header className="flex h-24 shrink-0 items-center gap-6 px-10">
+    <header className="station-header flex h-24 shrink-0 items-center gap-6 px-10">
       <div className="flex min-w-0 items-center gap-4">
         <div className="grid size-12 shrink-0 place-items-center rounded-xl border-2 border-dashed border-border text-xs font-semibold text-muted-foreground">
           LOGO
@@ -67,24 +68,24 @@ export function TopBar() {
         </div>
       </div>
 
-      <nav className="ml-6 flex gap-1 rounded-3xl bg-secondary p-1">
+      <nav className="station-nav ml-6 flex gap-1 rounded-3xl bg-secondary p-1">
         <Link to="/" className={navItem} activeOptions={{ exact: true }} activeProps={{ className: "bg-card text-foreground shadow-card" }}>
           <LayoutGrid className="size-5" /> 裝置
         </Link>
-        <Link to="/history" className={navItem} activeProps={{ className: "bg-card text-foreground shadow-card" }}>
+        <Link to="/history" search={{ device: "all", result: "all", page: 1 }} className={navItem} activeProps={{ className: "bg-card text-foreground shadow-card" }}>
           <History className="size-5" /> 歷史紀錄
         </Link>
       </nav>
 
-      <div className="ml-auto flex items-center gap-4">
-        <div className="flex h-14 items-center gap-3 rounded-2xl bg-card px-5 shadow-card">
+      <div className="station-system ml-auto flex items-center gap-4">
+        <div className="system-item flex h-14 items-center gap-3 rounded-2xl bg-card px-5 shadow-card">
           <Database className="size-5 text-muted-foreground" />
           <Dot tone={db === undefined ? "warn" : db ? "ok" : "off"} />
           <span className={cn("text-sm font-medium", db === false && "text-destructive")}>
             {db === undefined ? "檢查中…" : db ? "資料庫已連線" : "資料庫未連線"}
           </span>
         </div>
-        <div className="flex h-14 items-center gap-3 rounded-2xl bg-card px-5 shadow-card">
+        <div className="system-item flex h-14 items-center gap-3 rounded-2xl bg-card px-5 shadow-card">
           <UserRound className="size-5 text-muted-foreground" />
           <span className="text-sm font-medium">操作員：{OPERATOR}</span>
         </div>

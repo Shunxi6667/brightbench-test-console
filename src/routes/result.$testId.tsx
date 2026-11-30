@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowLeft, CheckCircle2, Download, RotateCcw, XCircle } from "lucide-react";
@@ -65,16 +66,16 @@ function ResultPage() {
   const failed = r.measurements.filter((m) => !m.pass).length;
 
   return (
-    <div className="grid h-full grid-cols-[30rem_minmax(0,1fr)] gap-8 pt-4">
-      <section className="flex flex-col gap-6">
-        <div className={cn("flex flex-1 flex-col items-center justify-center rounded-3xl p-10 shadow-card", pass ? "bg-success-soft" : "bg-danger-soft")}>
+    <div className="result-layout grid h-full grid-cols-[30rem_minmax(0,1fr)] gap-8 pt-4">
+      <section className="result-summary flex flex-col gap-6">
+        <div className={cn("result-badge flex flex-1 flex-col items-center justify-center rounded-3xl p-10 shadow-card", pass ? "bg-success-soft" : "bg-danger-soft")}>
           {pass ? <CheckCircle2 className="size-24 text-success" strokeWidth={1.5} /> : <XCircle className="size-24 text-destructive" strokeWidth={1.5} />}
           <div className={cn("mt-4 text-8xl font-extrabold tracking-tight", pass ? "text-success" : "text-destructive")}>{r.verdict}</div>
           <div className="mt-3 text-lg text-foreground/80">
             {pass ? "所有量測項目皆符合規格" : `${failed} 項量測超出規格`}
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4 rounded-3xl bg-card p-6 shadow-card text-sm">
+        <div className="result-info grid grid-cols-2 gap-4 rounded-3xl bg-card p-6 shadow-card text-sm">
           <Info label="裝置" value={r.deviceName} />
           <Info label="測試編號" value={r.id} mono />
           <Info label="完成時間" value={fmtDateTime(r.finishedAt)} />
@@ -84,7 +85,7 @@ function ResultPage() {
       </section>
 
       <section className="flex min-h-0 flex-col gap-6">
-        <div className="min-h-0 flex-1 overflow-hidden rounded-3xl bg-card shadow-card">
+        <div className="measurement-table min-h-0 flex-1 overflow-auto rounded-3xl bg-card shadow-card">
           <div className="px-8 pt-7 pb-4 text-xl font-semibold">量測摘要</div>
           <table className="w-full text-left text-lg">
             <thead className="text-sm text-muted-foreground">
@@ -113,10 +114,10 @@ function ResultPage() {
             </tbody>
           </table>
         </div>
-        <div className="flex justify-end gap-4">
-          <button className={btnSecondary} onClick={() => router.history.back()}><ArrowLeft className="size-5" /> 返回</button>
-          <button className={btnSecondary} onClick={() => exportCsv(r)}><Download className="size-5" /> 匯出 CSV</button>
-          <button className={btnPrimary} disabled={retest.isPending} onClick={() => retest.mutate(r.deviceId)}><RotateCcw className="size-5" /> 重新測試</button>
+        <div className="result-actions flex justify-end gap-4">
+          <Button variant="station" size="station" className={btnSecondary} onClick={() => navigate({ to: "/" })}><ArrowLeft className="size-5" /> 返回</Button>
+          <Button variant="station" size="station" className={btnSecondary} onClick={() => exportCsv(r)}><Download className="size-5" /> 匯出 CSV</Button>
+          <Button variant="station" size="station" className={btnPrimary} disabled={retest.isPending} onClick={() => retest.mutate(r.deviceId)}><RotateCcw className="size-5" /> 重新測試</Button>
         </div>
       </section>
     </div>
@@ -125,7 +126,7 @@ function ResultPage() {
 
 function Info({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
-    <div className="min-w-0 rounded-2xl bg-muted p-4">
+    <div className="min-w-0 p-2">
       <div className="text-muted-foreground">{label}</div>
       <div className={cn("mt-1 truncate text-base font-semibold", mono && "font-mono")}>{value}</div>
     </div>

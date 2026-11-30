@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Square, Timer } from "lucide-react";
@@ -53,6 +54,7 @@ function RunPage() {
       const t = setTimeout(() => navigate({ to: "/result/$testId", params: { testId } }), 900);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [s?.state, navigate, qc, testId]);
 
   if (status.isError)
@@ -69,8 +71,8 @@ function RunPage() {
   const aborted = s?.state === "aborted";
 
   return (
-    <div className="grid h-full grid-cols-[26rem_minmax(0,1fr)] gap-8 pt-4">
-      <section className="flex flex-col gap-6">
+    <div className="run-layout grid h-full grid-cols-[26rem_minmax(0,1fr)] gap-8 pt-4">
+      <section className="run-summary flex flex-col gap-6">
         <div className="rounded-3xl bg-card p-8 shadow-card">
           <div className="text-sm text-muted-foreground">待測裝置</div>
           <div className="mt-4 flex items-center gap-5">
@@ -94,9 +96,9 @@ function RunPage() {
           {aborted ? (
             <Link to="/" className={cn(btnSecondary, "h-20 w-full text-xl")}>返回裝置選擇</Link>
           ) : (
-            <button className={cn(btnDanger, "h-20 w-full text-xl")} disabled={s?.state !== "running" || stop.isPending} onClick={() => stop.mutate()}>
+            <Button variant="station" size="station" className={cn(btnDanger, "h-20 w-full text-xl")} disabled={s?.state !== "running" || stop.isPending} onClick={() => stop.mutate()}>
               <Square className="size-6 fill-current" /> 停止測試
-            </button>
+            </Button>
           )}
         </div>
       </section>

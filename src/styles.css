@@ -188,3 +188,93 @@
   html, body { height: 100%; overflow: hidden; }
   * { transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
 }
+
+/* Fixed kiosk frame; smaller displays scroll only within content panes. */
+.station-main { overflow: hidden; }
+.station-nav a { min-height: 56px; }
+.device-card { flex-shrink: 0; }
+.measurement-table th, .history-table th { position: sticky; top: 0; background: var(--card); z-index: 1; }
+@media (max-width: 1450px) {
+  .station-header { padding-inline: 24px; gap: 16px; }
+  .station-nav { margin-left: 0; }
+  .station-nav a { padding-inline: 18px; }
+  .station-system { gap: 12px; }
+  .system-item { padding-inline: 14px; }
+  .station-clock { display: none; }
+  .device-row { gap: 28px; }
+  .device-card { width: 30%; max-width: 352px; }
+  .run-layout { grid-template-columns: 320px minmax(0, 1fr); }
+  .result-layout { grid-template-columns: 350px minmax(0, 1fr); }
+  .history-heading { align-items: start; flex-direction: column; gap: 16px; }
+}
+@media (max-width: 950px) {
+  .station-header { height: 152px; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+  .station-header > div:first-child { flex: 1; }
+  .station-header > div:first-child > div:first-child { width: 40px; height: 40px; }
+  .station-system { margin-left: 0; gap: 8px; }
+  .system-item { display: none; }
+  .station-system > button { width: 56px; height: 56px; }
+  .station-nav { order: 3; width: 100%; justify-content: center; }
+  .station-nav a { flex: 1; justify-content: center; }
+  .station-main { padding: 0 20px 20px; }
+  .station-home h1, .history-layout h1 { font-size: 24px; }
+  .device-row { justify-content: start; gap: 24px; overflow-x: auto; padding: 20px 8px; scroll-snap-type: x mandatory; }
+  .device-card { width: 292px; max-width: 88%; height: min(416px, 100%); padding: 24px; scroll-snap-align: center; }
+  .device-card > div:nth-child(2) { margin-top: 20px; }
+  .device-card > div:last-child { padding: 16px; }
+  .device-card > div:last-child > div:last-child { flex-wrap: wrap; gap: 8px; }
+  .device-card[aria-checked="true"] { transform: scale(1.015); }
+  .home-actions { flex-direction: column; gap: 14px; padding-top: 12px; }
+  .home-actions button { min-width: 0; width: 100%; height: 64px; }
+  .run-layout, .result-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .run-layout { grid-template-rows: auto minmax(0, 1fr); }
+  .run-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  .run-summary > div:first-child { padding: 16px; }
+  .run-summary > div:first-child > div:first-child { display: none; }
+  .run-summary > div:first-child > div:nth-child(2) { margin-top: 0; gap: 12px; }
+  .run-summary > div:first-child > div:last-child { margin-top: 8px; font-size: 11px; }
+  .run-summary > div:nth-child(2) { padding: 16px; }
+  .run-summary > div:nth-child(2) > div:last-child { font-size: 28px; }
+  .run-summary > div:last-child { grid-column: 1 / -1; }
+  .run-summary > div:last-child button, .run-summary > div:last-child a { height: 56px; }
+  .run-layout > section:last-child { gap: 16px; }
+  .run-layout > section:last-child > div:first-child { padding: 20px; }
+  .run-layout > section:last-child > div:first-child > div:first-child > div:last-child { font-size: 36px; }
+  .run-layout > section:last-child > div:first-child > div:first-child > div:first-child > div:last-child { font-size: 20px; }
+  .run-layout > section:last-child > div:last-child > div:last-child { padding: 12px; font-size: 12px; line-height: 24px; }
+  .run-layout > section:last-child > div:last-child > div:last-child > div { grid-template-columns: 42px 48px minmax(0, 1fr); gap: 6px; }
+  .result-layout { grid-template-rows: auto minmax(0, 1fr); }
+  .result-summary { gap: 12px; }
+  .result-badge { flex-direction: row; gap: 14px; padding: 16px; flex-wrap: wrap; }
+  .result-badge > svg { width: 42px; height: 42px; }
+  .result-badge > div:nth-child(2) { font-size: 44px; margin-top: 0; }
+  .result-badge > div:last-child { font-size: 14px; margin-top: 0; }
+  .result-info { padding: 12px; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .result-info > div { padding: 0; }
+  .result-info > div > div { font-size: 11px; }
+  .result-info > div > div:last-child { font-size: 12px; }
+  .result-layout > section:last-child { gap: 16px; }
+  .measurement-table table { min-width: 580px; font-size: 15px; }
+  .measurement-table td, .measurement-table th { padding: 16px; }
+  .result-actions { gap: 8px; }
+  .result-actions button { min-width: 0; height: 56px; padding: 8px; font-size: 13px; flex: 1; gap: 6px; }
+  .history-layout { gap: 16px; }
+  .history-filters { flex-direction: column; gap: 12px; width: 100%; }
+  .history-filters > div { gap: 8px; }
+  .history-filters > div > div { flex: 1; }
+  .history-filters button { flex: 1; min-width: 0; padding-inline: 10px; }
+  .history-table table { min-width: 750px; }
+}
+@media (max-height: 800px) and (min-width: 951px) {
+  .device-card { height: 340px; padding: 24px; }
+  .device-card > div:nth-child(2) { margin-top: 20px; }
+  .device-card > div:last-child { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+/* Touch-sized symbols keep their declared dimensions inside station controls. */
+.device-card svg { width: 40px; height: 40px; }
+.device-card > div:first-child > span svg { width: 16px; height: 16px; }
+.home-actions button svg { width: 24px; height: 24px; }
+.station-nav a { white-space: nowrap; }

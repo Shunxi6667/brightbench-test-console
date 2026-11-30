@@ -131,7 +131,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="flex h-screen flex-col overflow-hidden">
         <TopBar />
-        <main className="min-h-0 flex-1 px-10 pb-8">
+        <main className="station-main min-h-0 flex-1 px-10 pb-8">
           <Outlet />
         </main>
       </div>
