@@ -128,51 +128,6 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.17 0.01 260);
-  --foreground: oklch(0.95 0.005 260);
-  --card: oklch(0.225 0.012 260);
-  --card-foreground: oklch(0.95 0.005 260);
-  --popover: oklch(0.225 0.012 260);
-  --popover-foreground: oklch(0.95 0.005 260);
-  --primary: oklch(0.65 0.15 260);
-  --primary-foreground: oklch(0.15 0.02 260);
-  --secondary: oklch(0.28 0.012 260);
-  --secondary-foreground: oklch(0.95 0.005 260);
-  --muted: oklch(0.26 0.01 260);
-  --muted-foreground: oklch(0.68 0.015 260);
-  --accent: oklch(0.3 0.05 260);
-  --accent-foreground: oklch(0.85 0.08 260);
-  --destructive: oklch(0.66 0.19 25);
-  --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.7 0.15 150);
-  --success-soft: oklch(0.3 0.06 150);
-  --warning: oklch(0.78 0.15 75);
-  --warning-soft: oklch(0.32 0.06 75);
-  --danger-soft: oklch(0.3 0.07 25);
-  --log-bg: oklch(0.13 0.01 260);
-  --log-fg: oklch(0.88 0.01 260);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.65 0.15 260);
-  --shadow-card: 0 1px 2px oklch(0 0 0 / 30%), 0 8px 24px -8px oklch(0 0 0 / 50%);
-  --shadow-selected: 0 0 0 4px var(--primary), 0 20px 40px -12px color-mix(in oklab, var(--primary) 45%, transparent);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-}
-
 @layer base {
   * {
     border-color: var(--color-border);
@@ -213,7 +168,12 @@
   .station-header > div:first-child > div:first-child { width: 40px; height: 40px; }
   .station-system { margin-left: 0; gap: 8px; }
   .system-item { display: none; }
-  .station-system > button { width: 56px; height: 56px; }
+  .database-status { display: flex; height: 56px; padding-inline: 12px; gap: 8px; white-space: nowrap; }
+  .database-status > svg { display: none; }
+  .database-status > span:last-child { font-size: 12px; }
+  .station-header > div:first-child { gap: 8px; }
+  .station-header > div:first-child > div:last-child > div:first-child { font-size: 15px; }
+  .station-header > div:first-child > div:last-child > div:last-child { font-size: 10px; }
   .station-nav { order: 3; width: 100%; justify-content: center; }
   .station-nav a { flex: 1; justify-content: center; }
   .station-main { padding: 0 20px 20px; }

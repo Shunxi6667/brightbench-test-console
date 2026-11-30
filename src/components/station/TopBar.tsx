@@ -1,7 +1,6 @@
-import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Database, History, LayoutGrid, Moon, Sun, UserRound } from "lucide-react";
+import { Database, History, LayoutGrid, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getSystemStatus, OPERATOR } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -26,34 +25,14 @@ function Clock() {
   );
 }
 
-function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    const d = localStorage.getItem("uts-theme") === "dark";
-    setDark(d);
-    document.documentElement.classList.toggle("dark", d);
-  }, []);
-  const toggle = () => {
-    const d = !dark;
-    setDark(d);
-    document.documentElement.classList.toggle("dark", d);
-    localStorage.setItem("uts-theme", d ? "dark" : "light");
-  };
-  return (
-    <Button variant="station" size="station"
-      onClick={toggle}
-      aria-label={dark ? "切換為淺色模式" : "切換為深色模式"}
-      className="grid size-14 place-items-center rounded-2xl bg-secondary text-foreground transition-colors hover:bg-accent active:scale-95"
-    >
-      {dark ? <Sun className="size-6" /> : <Moon className="size-6" />}
-    </Button>
-  );
-}
-
 const navItem =
   "flex h-14 items-center gap-2 rounded-2xl px-6 text-base font-medium text-muted-foreground transition-all hover:text-foreground";
 
 export function TopBar() {
+  useEffect(() => {
+    document.documentElement.classList.remove("dark");
+    localStorage.removeItem("uts-theme");
+  }, []);
   const { data } = useQuery({ queryKey: ["system"], queryFn: getSystemStatus, refetchInterval: 10000 });
   const db = data?.database;
   return (
@@ -78,7 +57,7 @@ export function TopBar() {
       </nav>
 
       <div className="station-system ml-auto flex items-center gap-4">
-        <div className="system-item flex h-14 items-center gap-3 rounded-2xl bg-card px-5 shadow-card">
+        <div className="database-status system-item flex h-14 items-center gap-3 rounded-2xl bg-card px-5 shadow-card">
           <Database className="size-5 text-muted-foreground" />
           <Dot tone={db === undefined ? "warn" : db ? "ok" : "off"} />
           <span className={cn("text-sm font-medium", db === false && "text-destructive")}>
@@ -89,7 +68,6 @@ export function TopBar() {
           <UserRound className="size-5 text-muted-foreground" />
           <span className="text-sm font-medium">操作員：{OPERATOR}</span>
         </div>
-        <ThemeToggle />
         <Clock />
       </div>
     </header>
